@@ -8,6 +8,9 @@ import fitfab_gym from '../assets/fitfab_gym.png';
 import fitfab_programs from '../assets/fitfab_programs.png';
 import fitfab_schedule from '../assets/fitfab_schedule.png';
 
+import ficsar_home from '../assets/ficsar_home.png';
+import ficsar_shop from '../assets/ficsar_shop.png';
+
 import android_chat_screen from '../assets/android_chat_screen.png';
 import android_native_app from '../assets/android_native_app.png';
 import chat_screen from '../assets/chat_screen.png';
@@ -111,6 +114,27 @@ const mywork_data = [
     },
     {
         w_no: 5,
+        w_name: "Ficsar - Orthopaedic & Mobility E-Commerce",
+        w_category: "web",
+        w_badge: "WordPress & PHP",
+        w_desc: "Production WordPress & PHP e-commerce storefront for Ficsar, powered by WooCommerce with custom PHP storefront templates, body-part & condition filtering, interactive size guide, Ficsar wallet, and Razorpay/UPI & COD checkout.",
+        w_img: ficsar_home,
+        w_screenshots: [
+            ficsar_home,
+            ficsar_shop
+        ],
+        w_tags: ["WordPress", "PHP", "WooCommerce", "Custom PHP", "Elementor", "MySQL", "Razorpay UPI"],
+        w_link: "",
+        w_live: "https://ficsar.com/",
+        w_highlights: [
+            "Built with WordPress, custom PHP templates, and WooCommerce e-commerce engine",
+            "Dynamic catalogue filtering by body part, clinical condition, activity & size variants",
+            "Custom PHP/JS slide-out cart drawer, coupon system, Ficsar wallet & saved essentials",
+            "Integrated Razorpay/UPI online payments, Cash on Delivery & WhatsApp sizing support"
+        ]
+    },
+    {
+        w_no: 6,
         w_name: "Chatting Application (Web)",
         w_category: "web",
         w_badge: "Full Stack Web",
@@ -122,7 +146,7 @@ const mywork_data = [
         w_live: "https://ondeal-chat-app.vercel.app/"
     },
     {
-        w_no: 6,
+        w_no: 7,
         w_name: "AI Software Company Website",
         w_category: "web",
         w_badge: "Enterprise Web",
@@ -134,7 +158,7 @@ const mywork_data = [
         w_live: "https://profound-douhua-2992fc.netlify.app/"
     },
     {
-        w_no: 7,
+        w_no: 8,
         w_name: "Movie Discovery App",
         w_category: "web",
         w_badge: "React & REST API",
@@ -146,7 +170,7 @@ const mywork_data = [
         w_live: "https://movie-discovery-app-hazel.vercel.app/"
     },
     {
-        w_no: 8,
+        w_no: 9,
         w_name: "Netflix Clone",
         w_category: "web",
         w_badge: "Streaming Clone",
@@ -158,7 +182,7 @@ const mywork_data = [
         w_live: "https://669a316e28818db0ae4f9f2e--cute-cascaron-e7c739.netlify.app/"
     },
     {
-        w_no: 9,
+        w_no: 10,
         w_name: "Global Seller Platform",
         w_category: "web",
         w_badge: "E-Commerce",

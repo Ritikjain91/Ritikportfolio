@@ -7,7 +7,7 @@ const Services_Data = [
     {
         s_no: "02",
         s_name: "Full-Stack Web Development",
-        s_desc: "Architecting end-to-end web applications with React.js, Node.js, Express, MongoDB, and SQL databases, delivering secure RESTful APIs and ultra-fast page speeds."
+        s_desc: "Architecting end-to-end web applications and e-commerce stores with React.js, Node.js, WordPress, PHP, MongoDB, and SQL databases, delivering secure RESTful APIs and ultra-fast page speeds."
     },
     {
         s_no: "03",

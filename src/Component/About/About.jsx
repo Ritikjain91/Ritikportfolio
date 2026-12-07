@@ -25,6 +25,7 @@ const About = () => {
     // Web & Backend
     { name: "React JS & Next.js", level: 90, category: "web", desc: "Component architecture, hooks" },
     { name: "Node JS & Express", level: 84, category: "web", desc: "RESTful APIs & microservices" },
+    { name: "WordPress & PHP (WooCommerce)", level: 86, category: "web", desc: "Custom themes, PHP & e-commerce" },
     { name: "JavaScript / ES6+ & TypeScript", level: 88, category: "web", desc: "Modern synchronous & async JS" },
     { name: "MongoDB & SQL (Postgres / MySQL)", level: 80, category: "web", desc: "Data modeling & indexing" },
     { name: "HTML5 & Modern CSS / Tailwind", level: 92, category: "web", desc: "Responsive glassmorphism UI" },
@@ -99,7 +100,7 @@ const About = () => {
                 I am a dedicated software engineer with <strong>2+ years of professional experience</strong> spanning native & cross-platform <strong>Android application development</strong> and <strong>Full-Stack web engineering</strong>. I specialize in building responsive, offline-ready mobile applications with <strong>Kotlin, Jetpack Compose, React Native, SQLite/Room, and Socket.io</strong>.
               </p>
               <p>
-                On the web side, I design and deploy scalable full-stack applications powered by the <strong>MERN stack</strong> (MongoDB, Express.js, React.js, Node.js), relational <strong>SQL</strong> databases, and <strong>Python</strong> backends. I have engineered real-time chat platforms, enterprise landing pages, and API-driven web portals.
+                On the web side, I design and deploy scalable full-stack applications powered by the <strong>MERN stack</strong> (MongoDB, Express.js, React.js, Node.js), relational <strong>SQL</strong> databases, <strong>WordPress &amp; PHP</strong> (WooCommerce e-commerce platforms), and <strong>Python</strong> backends. I have engineered real-time chat platforms, production e-commerce stores, enterprise landing pages, and API-driven web portals.
               </p>
               <p>
                 My engineering approach is rooted in strong <strong>Data Structures & Algorithms</strong> (250+ challenges solved across LeetCode & HackerRank), clean <strong>MVVM / Clean Architecture</strong>, seamless cloud integrations, and cutting-edge <strong>AI API integrations</strong> (Gemini, OpenAI, DeepSeek).
@@ -124,7 +125,7 @@ const About = () => {
                 </div>
                 <div className="focus-card-text">
                   <h4>Full-Stack Web Engineering</h4>
-                  <p>React.js, Node.js, Express, MongoDB, SQL databases, RESTful APIs, modern styling & CI/CD deployment.</p>
+                  <p>React.js, Node.js, Express, WordPress &amp; PHP, WooCommerce, MongoDB, SQL databases, RESTful APIs &amp; CI/CD deployment.</p>
                 </div>
               </div>
             </div>

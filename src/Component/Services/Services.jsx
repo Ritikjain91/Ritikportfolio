@@ -36,6 +36,7 @@ const serviceDetails = [
   {
     deliverables: [
       "End-to-end MERN (MongoDB, Express, React, Node) applications",
+      "Custom WordPress, PHP & WooCommerce e-commerce storefronts",
       "RESTful API design, token-based authentication (JWT/OAuth)",
       "High Lighthouse scores & Core Web Vitals optimization",
       "Cross-browser testing, SEO schema & responsive design"
