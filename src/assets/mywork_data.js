@@ -10,6 +10,7 @@ import fitfab_schedule from '../assets/fitfab_schedule.png';
 
 import ficsar_home from '../assets/ficsar_home.png';
 import ficsar_shop from '../assets/ficsar_shop.png';
+import ficsar_product from '../assets/ficsar_product.png';
 
 import android_chat_screen from '../assets/android_chat_screen.png';
 import android_native_app from '../assets/android_native_app.png';
@@ -121,7 +122,8 @@ const mywork_data = [
         w_img: ficsar_home,
         w_screenshots: [
             ficsar_home,
-            ficsar_shop
+            ficsar_shop,
+            ficsar_product
         ],
         w_tags: ["WordPress", "PHP", "WooCommerce", "Custom PHP", "Elementor", "MySQL", "Razorpay UPI"],
         w_link: "",
