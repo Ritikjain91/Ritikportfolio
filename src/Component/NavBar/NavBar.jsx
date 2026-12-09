@@ -1,23 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import './NavBar.css';
-import logo from '../../assets/logo.svg';
 import underline from '../../assets/nav_underline.svg';
 import AnchorLink from 'react-anchor-link-smooth-scroll';
-import menu_open from '../../assets/menu_open.svg';
-import menu_close from '../../assets/menu_close.svg';
+import BrandLogo from '../BrandLogo';
+import { FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa';
 
-function NavBar() {
+function NavBar({ theme = 'dark', toggleTheme }) {
   const [menu, setMenu] = useState("home");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth <= 960 : false
+  );
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -46,7 +44,9 @@ function NavBar() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 960 && isMenuOpen) {
+      const mobile = window.innerWidth <= 960;
+      setIsMobile(mobile);
+      if (!mobile && isMenuOpen) {
         closeMenu();
       }
     };
@@ -65,56 +65,71 @@ function NavBar() {
     closeMenu();
   };
 
+  const isLight = theme === 'light';
+  const themeLabel = isLight ? 'Switch to Dark mode' : 'Switch to Light mode';
+
   return (
     <header className={`navbar-header ${scrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
       <div className="navbar-container container">
         <AnchorLink href="#home" className="logo-link" onClick={() => handleNavClick("home")}>
-          <img src={logo} alt="Ritik Jain Logo" className="nav-logo" />
+          <BrandLogo className="nav-logo" idSuffix="navbar" />
         </AnchorLink>
 
-        {/* Mobile menu trigger */}
-        <button 
-          type="button"
-          className="nav-mob-open" 
-          onClick={openMenu} 
-          aria-label="Open Navigation Menu"
-          aria-expanded={isMenuOpen}
-        >
-          <img src={menu_open} alt="" />
-        </button>
+        {/* Mobile controls: Theme switcher + Menu trigger */}
+        <div className="nav-mob-actions">
+          <button
+            type="button"
+            className="theme-toggle-btn theme-toggle-mob"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            {isLight ? <FaMoon className="theme-icon moon" /> : <FaSun className="theme-icon sun" />}
+          </button>
+
+          <button
+            type="button"
+            className="nav-mob-open"
+            onClick={openMenu}
+            aria-label="Open Navigation Menu"
+            aria-expanded={isMenuOpen}
+          >
+            <FaBars />
+          </button>
+        </div>
 
         {/* Backdrop for mobile */}
-        <div 
-          className={`nav-overlay ${isMenuOpen ? 'active' : ''}`} 
+        <div
+          className={`nav-overlay ${isMenuOpen ? 'active' : ''}`}
           onClick={closeMenu}
           aria-hidden={!isMenuOpen}
         />
 
         {/* Navigation Links */}
-        <nav 
+        <nav
           className={`nav-menu ${isMenuOpen ? 'open' : ''}`}
           aria-label="Main Navigation"
-          aria-hidden={!isMenuOpen}
+          aria-hidden={isMobile && !isMenuOpen ? true : undefined}
         >
           <div className="nav-mob-header">
             <AnchorLink href="#home" className="nav-mob-logo-link" onClick={() => handleNavClick("home")}>
-              <img src={logo} alt="Logo" className="nav-mob-logo" />
+              <BrandLogo className="nav-mob-logo" idSuffix="drawer" />
             </AnchorLink>
-            <button 
+            <button
               type="button"
-              className="nav-mob-close" 
-              onClick={closeMenu} 
+              className="nav-mob-close"
+              onClick={closeMenu}
               aria-label="Close Navigation Menu"
             >
-              <img src={menu_close} alt="" />
+              <FaTimes />
             </button>
           </div>
 
           <ul className="nav-links">
             <li className={menu === "home" ? "active" : ""}>
-              <AnchorLink 
-                href="#home" 
-                className="anchor-link" 
+              <AnchorLink
+                href="#home"
+                className="anchor-link"
                 onClick={() => handleNavClick("home")}
               >
                 <span>Home</span>
@@ -123,10 +138,10 @@ function NavBar() {
             </li>
 
             <li className={menu === "about" ? "active" : ""}>
-              <AnchorLink 
-                href="#about" 
-                offset={80} 
-                className="anchor-link" 
+              <AnchorLink
+                href="#about"
+                offset={80}
+                className="anchor-link"
                 onClick={() => handleNavClick("about")}
               >
                 <span>About Me</span>
@@ -135,10 +150,10 @@ function NavBar() {
             </li>
 
             <li className={menu === "services" ? "active" : ""}>
-              <AnchorLink 
-                href="#services" 
-                offset={80} 
-                className="anchor-link" 
+              <AnchorLink
+                href="#services"
+                offset={80}
+                className="anchor-link"
                 onClick={() => handleNavClick("services")}
               >
                 <span>Services</span>
@@ -147,10 +162,10 @@ function NavBar() {
             </li>
 
             <li className={menu === "portfolio" ? "active" : ""}>
-              <AnchorLink 
-                href="#work" 
-                offset={80} 
-                className="anchor-link" 
+              <AnchorLink
+                href="#work"
+                offset={80}
+                className="anchor-link"
                 onClick={() => handleNavClick("portfolio")}
               >
                 <span>Portfolio</span>
@@ -159,10 +174,10 @@ function NavBar() {
             </li>
 
             <li className={menu === "contact" ? "active" : ""}>
-              <AnchorLink 
-                href="#contact" 
-                offset={80} 
-                className="anchor-link" 
+              <AnchorLink
+                href="#contact"
+                offset={80}
+                className="anchor-link"
                 onClick={() => handleNavClick("contact")}
               >
                 <span>Contact</span>
@@ -172,10 +187,28 @@ function NavBar() {
           </ul>
 
           <div className="nav-mob-footer">
-            <AnchorLink 
-              href="#contact" 
-              offset={80} 
-              className="nav-mob-connect-btn" 
+            <button
+              type="button"
+              className="nav-mob-theme-btn"
+              onClick={toggleTheme}
+            >
+              {isLight ? (
+                <>
+                  <FaMoon className="theme-icon moon" />
+                  <span>Switch to Dark Mode</span>
+                </>
+              ) : (
+                <>
+                  <FaSun className="theme-icon sun" />
+                  <span>Switch to Light Mode</span>
+                </>
+              )}
+            </button>
+
+            <AnchorLink
+              href="#contact"
+              offset={80}
+              className="nav-mob-connect-btn"
               onClick={() => handleNavClick("contact")}
             >
               Connect with me
@@ -183,8 +216,19 @@ function NavBar() {
           </div>
         </nav>
 
-        {/* Desktop CTA Button */}
+        {/* Desktop Theme Toggle + CTA Button */}
         <div className="nav-connect-wrapper">
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            {isLight ? <FaMoon className="theme-icon moon" /> : <FaSun className="theme-icon sun" />}
+            <span className="theme-toggle-label">{isLight ? 'Dark' : 'Light'}</span>
+          </button>
+
           <AnchorLink href="#contact" offset={80} className="nav-connect-btn">
             <span>Connect with me</span>
           </AnchorLink>

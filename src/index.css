@@ -1,31 +1,135 @@
 /* Modern Design System & CSS Reset */
 :root {
+  color-scheme: dark;
   --bg-primary: #0a090d;
   --bg-surface: #121017;
+  --bg-elevated: #14121b;
+  --bg-modal: #13111a;
+  --bg-footer: #09080d;
   --bg-card: rgba(255, 255, 255, 0.03);
   --bg-card-hover: rgba(255, 255, 255, 0.06);
   --bg-input: rgba(255, 255, 255, 0.04);
+  --bg-input-focus: rgba(255, 255, 255, 0.07);
+  --bg-pill: rgba(255, 255, 255, 0.04);
+  --bg-pill-hover: rgba(255, 255, 255, 0.08);
+  --bg-nav: rgba(10, 9, 13, 0.72);
+  --bg-nav-scrolled: rgba(10, 9, 13, 0.92);
+  --bg-drawer: #13111b;
+  --bg-overlay: rgba(6, 5, 8, 0.85);
+  --bg-badge-card: rgba(18, 16, 23, 0.85);
+  --bg-avatar: #15131c;
+  --bg-screen-frame: #0a090e;
+  --bg-track: rgba(255, 255, 255, 0.07);
+
   --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --border-hover: rgba(180, 21, 255, 0.45);
-  
+
   --accent-gradient: linear-gradient(135deg, #df8908 0%, #b415ff 100%);
   --accent-gradient-reverse: linear-gradient(135deg, #b415ff 0%, #df8908 100%);
   --accent-orange: #df8908;
   --accent-purple: #b415ff;
-  
+
   --text-primary: #ffffff;
   --text-secondary: #c2c0ce;
-  --text-muted: #838194;
-  
+  --text-muted: #8b889c;
+  --text-heading-grad: linear-gradient(180deg, #ffffff 0%, #e0e0ea 100%);
+  --text-bio-grad: linear-gradient(180deg, #ffffff 30%, #c4c1d6 100%);
+  --text-typewriter-grad: linear-gradient(135deg, #ffffff 15%, #df8908 65%, #b415ff 100%);
+
+  --tag-orange-text: #f59e0b;
+  --tag-orange-bg: rgba(223, 137, 8, 0.12);
+  --tag-orange-border: rgba(223, 137, 8, 0.25);
+
+  --tag-purple-text: #d8b4fe;
+  --tag-purple-bg: rgba(180, 21, 255, 0.12);
+  --tag-purple-border: rgba(180, 21, 255, 0.28);
+
+  --tag-green-text: #34d399;
+  --highlight-bg: rgba(16, 185, 129, 0.08);
+  --highlight-border: rgba(16, 185, 129, 0.22);
+  --highlight-text: #d1fae5;
+
+  --status-success-text: #6ee7b7;
+  --status-error-text: #fca5a5;
+
+  --bg-glow-1: rgba(180, 21, 255, 0.08);
+  --bg-glow-2: rgba(223, 137, 8, 0.06);
+  --bg-glow-3: rgba(180, 21, 255, 0.05);
+
   --font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-full: 9999px;
-  
+
   --shadow-glow: 0 10px 30px -10px rgba(180, 21, 255, 0.25);
   --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(180, 21, 255, 0.15);
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --svg-dark-invert: none;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #f6f4fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-modal: #ffffff;
+  --bg-footer: #ede9f7;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #ffffff;
+  --bg-input: rgba(23, 19, 36, 0.04);
+  --bg-input-focus: #ffffff;
+  --bg-pill: rgba(23, 19, 36, 0.05);
+  --bg-pill-hover: rgba(147, 51, 234, 0.09);
+  --bg-nav: rgba(246, 244, 251, 0.85);
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.95);
+  --bg-drawer: #ffffff;
+  --bg-overlay: rgba(20, 15, 34, 0.55);
+  --bg-badge-card: rgba(255, 255, 255, 0.94);
+  --bg-avatar: #ffffff;
+  --bg-screen-frame: #f0edf7;
+  --bg-track: rgba(23, 19, 36, 0.1);
+
+  --border-subtle: rgba(23, 19, 36, 0.1);
+  --border-strong: rgba(23, 19, 36, 0.18);
+  --border-hover: rgba(147, 51, 234, 0.45);
+
+  --accent-orange: #c96f00;
+  --accent-purple: #9333ea;
+
+  --text-primary: #171324;
+  --text-secondary: #49435f;
+  --text-muted: #6b6583;
+  --text-heading-grad: linear-gradient(180deg, #171324 0%, #433566 100%);
+  --text-bio-grad: linear-gradient(180deg, #171324 30%, #4c3d70 100%);
+  --text-typewriter-grad: linear-gradient(135deg, #171324 10%, #c96f00 62%, #9333ea 100%);
+
+  --tag-orange-text: #b45309;
+  --tag-orange-bg: rgba(217, 119, 6, 0.1);
+  --tag-orange-border: rgba(217, 119, 6, 0.25);
+
+  --tag-purple-text: #7e22ce;
+  --tag-purple-bg: rgba(147, 51, 234, 0.1);
+  --tag-purple-border: rgba(147, 51, 234, 0.25);
+
+  --tag-green-text: #047857;
+  --highlight-bg: rgba(16, 185, 129, 0.1);
+  --highlight-border: rgba(16, 185, 129, 0.28);
+  --highlight-text: #065f46;
+
+  --status-success-text: #065f46;
+  --status-error-text: #b91c1c;
+
+  --bg-glow-1: rgba(180, 21, 255, 0.08);
+  --bg-glow-2: rgba(223, 137, 8, 0.07);
+  --bg-glow-3: rgba(147, 51, 234, 0.05);
+
+  --shadow-glow: 0 10px 30px -10px rgba(147, 51, 234, 0.2);
+  --shadow-card: 0 8px 28px rgba(23, 19, 36, 0.07);
+  --shadow-hover: 0 15px 35px rgba(23, 19, 36, 0.12), 0 0 22px rgba(147, 51, 234, 0.12);
+  --svg-dark-invert: brightness(0) saturate(100%) opacity(0.75);
 }
 
 *, *::before, *::after {
@@ -54,15 +158,16 @@ body {
   max-width: 100%;
   background-color: var(--bg-primary);
   background-image: 
-    radial-gradient(circle at 15% 15%, rgba(180, 21, 255, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 60%, rgba(223, 137, 8, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(180, 21, 255, 0.05) 0%, transparent 50%);
+    radial-gradient(circle at 15% 15%, var(--bg-glow-1) 0%, transparent 40%),
+    radial-gradient(circle at 85% 60%, var(--bg-glow-2) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, var(--bg-glow-3) 0%, transparent 50%);
   background-attachment: fixed;
   color: var(--text-primary);
   font-family: var(--font-family);
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -123,7 +228,7 @@ body {
   position: relative;
   z-index: 1;
   display: inline-block;
-  background: linear-gradient(180deg, #ffffff 0%, #e0e0ea 100%);
+  background: var(--text-heading-grad);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -144,8 +249,14 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(180, 21, 255, 0.4);
+  background: rgba(180, 21, 255, 0.35);
   color: #fff;
+}
+
+@media (max-width: 960px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 @media (max-width: 480px) {

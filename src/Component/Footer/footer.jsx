@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './footer.css';
-import footer_logo from '../../assets/logo.svg';
+import BrandLogo from '../BrandLogo';
 import user_icon from '../../assets/user_icon.svg';
 import { FaGithub, FaLinkedinIn, FaInstagram, FaArrowUp, FaCheck } from 'react-icons/fa';
 import { SiLeetcode } from "react-icons/si";
@@ -28,7 +28,7 @@ const Footer = () => {
         {/* Top Footer Section */}
         <div className="footer-top">
           <div className="footer-info">
-            <img src={footer_logo} alt="Ritik Jain Logo" className="footer-logo" />
+            <BrandLogo className="footer-logo" idSuffix="footer" />
             <p className="footer-desc">
               Android Application Developer & Full Stack Software Engineer with 2+ years of experience engineering high-performance mobile apps, offline-ready architectures, and scalable web solutions.
             </p>
